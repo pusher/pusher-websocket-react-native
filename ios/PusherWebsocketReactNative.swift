@@ -1,8 +1,10 @@
 import PusherSwift
 import Foundation
+import React
 
+// Public so the Objective-C target links against it under SwiftPM.
 @objc(PusherWebsocketReactNative)
-@objcMembers class PusherWebsocketReactNative: RCTEventEmitter, PusherDelegate, Authorizer {
+@objcMembers public class PusherWebsocketReactNative: RCTEventEmitter, PusherDelegate, Authorizer {
     private static var shared: PusherWebsocketReactNative!
     private static var pusher: Pusher!
 
@@ -13,13 +15,13 @@ import Foundation
     private let authErrorType = "AuthError"
     private let pusherEventPrefix = "PusherReactNative"
 
-    override init() {
+    public override init() {
         super.init()
 
         PusherWebsocketReactNative.shared = self
     }
 
-    override func supportedEvents() -> [String]! {
+    public override func supportedEvents() -> [String]! {
         return ["\(pusherEventPrefix):onConnectionStateChange",
                 "\(pusherEventPrefix):onSubscriptionError",
                 "\(pusherEventPrefix):onSubscriptionCount",
@@ -106,7 +108,7 @@ import Foundation
         resolve(nil)
     }
 
-    override static func requiresMainQueueSetup() -> Bool {
+    public override static func requiresMainQueueSetup() -> Bool {
         return false
     }
 
