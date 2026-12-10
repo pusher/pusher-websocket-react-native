@@ -105,6 +105,10 @@ $ pod install
 
 in the ios directory.
 
+#### Swift Package Manager
+
+The package ships a `Package.swift`, so apps that use React Native's Swift Package Manager integration (tested on React Native 0.88.1) link it without CocoaPods.
+
 ### Android specific installation
 
 Gradle should automatically include the
